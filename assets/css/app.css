@@ -1,0 +1,191 @@
+/* ============================================================
+   Aurelia Hotels — Custom styles & polish layer
+   (Tailwind utility-first; this file adds refined details)
+   ============================================================ */
+
+:root {
+  --navy-900: #0b1220;
+  --navy-800: #111a2e;
+  --navy-700: #1b2a45;
+  --gold: #c9a662;
+  --gold-soft: #e7d6a8;
+  --cream: #f7f1e6;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+/* Elegant type balancing */
+.font-display { letter-spacing: -0.02em; }
+.tracking-luxe { letter-spacing: 0.22em; }
+
+/* ------------------------------------------------------------
+   Buttons
+------------------------------------------------------------ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  font-weight: 500; letter-spacing: .02em;
+  transition: all .35s cubic-bezier(.4,0,.2,1);
+  cursor: pointer; user-select: none; white-space: nowrap;
+}
+.btn-gold {
+  background: linear-gradient(180deg, #d9bd7e 0%, #c9a662 100%);
+  color: #1a1205; border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 10px 25px -12px rgba(201,166,98,.7), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px -12px rgba(201,166,98,.85), inset 0 1px 0 rgba(255,255,255,.5);
+  filter: brightness(1.03);
+}
+.btn-ghost {
+  background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.28);
+  backdrop-filter: blur(4px);
+}
+.btn-ghost:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.5); }
+
+.btn-navy { background: var(--navy-900); color: #fff; }
+.btn-navy:hover { background: var(--navy-800); transform: translateY(-1px); }
+
+.btn:disabled { opacity:.6; cursor: not-allowed; transform: none !important; }
+
+/* ------------------------------------------------------------
+   Cards
+------------------------------------------------------------ */
+.hotel-card { transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
+.hotel-card:hover { transform: translateY(-6px); }
+.hotel-card .card-img { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.hotel-card:hover .card-img { transform: scale(1.07); }
+.card-shadow { box-shadow: 0 20px 50px -28px rgba(11,18,32,.45); }
+.card-shadow-soft { box-shadow: 0 8px 36px -20px rgba(11,18,32,.28); }
+
+/* ------------------------------------------------------------
+   Inputs
+------------------------------------------------------------ */
+.lux-input {
+  width:100%; background:#fff; color:#0b1220;
+  border:1px solid #e2e0d9; border-radius: .85rem;
+  padding:.85rem 1rem; transition: border-color .25s, box-shadow .25s, background .25s;
+  font-size:.95rem;
+}
+.lux-input:focus {
+  outline:none; border-color:#c9a662;
+  box-shadow: 0 0 0 4px rgba(201,166,98,.16);
+}
+.lux-input-lg { padding: 1rem 1.1rem; font-size: 1rem; border-radius: 1rem; }
+.lux-label { display:block; font-size:.72rem; font-weight:600; letter-spacing:.12em;
+  text-transform:uppercase; color:#8a8068; margin-bottom:.45rem; }
+.lux-label-dark { color: rgba(255,255,255,.7); }
+
+select.lux-input { appearance:none; background-image:none; }
+.input-error { border-color:#d98b8b !important; box-shadow:0 0 0 4px rgba(217,139,139,.16) !important; }
+
+/* ------------------------------------------------------------
+   Hero & image treatments
+------------------------------------------------------------ */
+.hero-bg {
+  background-color: #0b1220;
+  background-size: cover; background-position: center;
+  animation: heroFade 1.8s ease-out;
+}
+@keyframes heroFade { from { opacity:0; } to { opacity:1; } }
+.img-fade { animation: imgFade 1s ease; }
+@keyframes imgFade { from{opacity:0; transform:scale(1.04);} to{opacity:1; transform:scale(1);} }
+
+.gold-line {
+  height:1px; width:44px; background:linear-gradient(90deg, transparent, #c9a662, transparent);
+  display:inline-block;
+}
+.gold-rule { background: linear-gradient(90deg, transparent, #c9a662 20%, #c9a662 80%, transparent); }
+
+/* glassy search bar */
+.glass {
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(255,255,255,.6);
+  box-shadow: 0 30px 70px -40px rgba(11,18,32,.7);
+}
+.glass-dark {
+  background: rgba(11,18,32,.55);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.1);
+}
+
+/* ------------------------------------------------------------
+   Toasts
+------------------------------------------------------------ */
+#toast-region { position: fixed; right: 1rem; bottom: 1rem; z-index: 90;
+  display:flex; flex-direction:column; gap:.6rem; max-width: calc(100vw - 2rem); }
+.toast {
+  display:flex; align-items:flex-start; gap:.6rem;
+  background:#0b1220; color:#fff; border-radius: .9rem;
+  padding:.85rem 1rem; min-width: 260px; max-width: 380px;
+  box-shadow: 0 20px 50px -20px rgba(0,0,0,.5);
+  transform: translateX(120%); opacity:0;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .4s;
+  border-left: 3px solid #c9a662;
+}
+.toast.show { transform: translateX(0); opacity:1; }
+.toast.success { border-left-color: #6fb98a; }
+.toast.error   { border-left-color: #e08585; }
+.toast.info    { border-left-color: #c9a662; }
+.toast .toast-close { margin-left:auto; opacity:.5; cursor:pointer; background:none; border:none; color:#fff; font-size:1.1rem; line-height:1; padding:.1rem .3rem;}
+.toast .toast-close:hover{ opacity:1; }
+
+@media (max-width: 640px){
+  .toast { min-width: unset; width:100%; max-width:100%; }
+  #toast-region { left:1rem; right:1rem; }
+}
+
+/* ------------------------------------------------------------
+   Range slider (price)
+------------------------------------------------------------ */
+input[type=range].lux-range {
+  -webkit-appearance:none; appearance:none; width:100%; height: .3rem;
+  background: #e7e2d6; border-radius: 999px; outline:none;
+}
+input[type=range].lux-range::-webkit-slider-thumb {
+  -webkit-appearance:none; appearance:none; width: 1.15rem; height: 1.15rem;
+  border-radius:50%; background:#c9a662; cursor:pointer;
+  box-shadow: 0 2px 9px rgba(201,166,98,.6); border:2px solid #fff;
+}
+input[type=range].lux-range::-moz-range-thumb {
+  width: 1.15rem; height:1.15rem; border-radius:50%; background:#c9a662;
+  cursor:pointer; border:2px solid #fff;
+}
+
+/* checkboxes */
+.lux-check { accent-color: #c9a662; }
+
+/* ------------------------------------------------------------
+   Misc
+------------------------------------------------------------ */
+.fade-in { animation: fadeIn .6s ease both; }
+@keyframes fadeIn { from{ opacity:0; transform: translateY(12px);} to{opacity:1; transform:none;} }
+.skeleton {
+  background: linear-gradient(90deg, #efece3 25%, #e3ddd0 50%, #efece3 75%);
+  background-size: 200% 100%; animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { 0%{background-position:200% 0;} 100%{background-position:-200% 0;} }
+
+/* nav underline */
+.nav-link { position:relative; }
+.nav-link::after {
+  content:''; position:absolute; left:0; bottom:-6px; height:1px; width:0;
+  background:#c9a662; transition:width .35s ease;
+}
+.nav-link:hover::after, .nav-link.active::after { width:100%; }
+
+.scroll-snap-x { scroll-snap-type:x mandatory; }
+.snap-item { scroll-snap-align: start; }
+.no-scrollbar::-webkit-scrollbar{ display:none; }
+.no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+
+/* Mobile menu transitions */
+#mobileMenu { transition: max-height .4s ease, opacity .3s ease; overflow:hidden; }
+#mobileMenu.open { max-height: 420px; }
+#mobileMenu.closed { max-height: 0; opacity:0; }
